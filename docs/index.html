@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; img-src 'self' data:">
+<title>OpenVPN to mobileconfig</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<main>
+<header><div class="eyebrow">OPENVPN UTILITIES <span id="version"></span></div><h1>OpenVPN to mobileconfig</h1><p>Generate an Apple VPN profile with On Demand rules, directly in your browser.</p></header>
+<div class="privacy"><strong>Local conversion</strong><p>No profile data is uploaded or stored by this app. Only use a trusted copy of the website. Output is unsigned and may contain private keys.</p></div>
+<noscript><p>JavaScript is required to convert profiles.</p></noscript>
+<form id="converter" autocomplete="off">
+<section><h2>1. Source profile</h2><label for="source">OpenVPN configuration (.ovpn)</label><input type="file" id="source" accept=".ovpn,.conf,text/plain,application/octet-stream"><p class="hint">Choose a self-contained UTF-8 configuration, or paste it below. Maximum 2 MiB.</p>
+<label for="text">Configuration text</label><textarea id="text" rows="5" spellcheck="false" autocapitalize="off" placeholder="client&#10;dev tun&#10;remote vpn.example.invalid 1194"></textarea></section>
+<section><h2>2. Connection policy</h2><fieldset><legend>VPN On Demand</legend><label class="choice"><input type="radio" name="mode" value="wifi" checked><span><strong>Wi-Fi only</strong><small>Connect on Wi-Fi; disconnect on cellular.</small></span></label><label class="choice"><input type="radio" name="mode" value="all"><span><strong>All networks</strong><small>Connect on Wi-Fi and cellular.</small></span></label><label class="choice"><input type="radio" name="mode" value="off"><span><strong>Manual</strong><small>Do not enable On Demand.</small></span></label></fieldset>
+<label for="ssid">Excluded Wi-Fi SSIDs</label><textarea id="ssid" rows="3" spellcheck="false" autocapitalize="off" placeholder="Home WiFi&#10;Office WiFi"></textarea><p class="hint">One exact SSID per line. Matching networks disconnect first. SSID exclusion is not a trust check or kill switch.</p></section>
+<section><h2>3. Profile details</h2><label for="name">Display name</label><input id="name" type="text" placeholder="My VPN" maxlength="200"><details><summary>Advanced options</summary><label for="org">Organization (optional)</label><input id="org" type="text" maxlength="200"><label for="identifier">Profile identifier (optional)</label><input id="identifier" type="text" placeholder="com.example.vpn" spellcheck="false" autocapitalize="off" maxlength="200"><label class="choice"><input id="legacy" type="checkbox"><span>Legacy vendor marker (experimental)</span></label></details></section>
+<div class="actions"><button type="submit" id="generate">Generate profile</button><button type="button" id="clear" class="secondary">Clear</button></div>
+<p id="status" role="status" aria-live="polite"></p><p id="warnings" role="status" aria-live="polite"></p>
+<section id="preview" hidden><h2>Review generated profile</h2><p class="hint">Summary only. This does not verify VPN connectivity or certificate validity.</p><dl id="summary"></dl></section>
+<div class="actions output-actions"><button type="button" id="download" hidden>Download .mobileconfig</button><button type="button" id="share" class="secondary" hidden>Share / Save to Files</button></div>
+</form>
+<section class="instructions"><h2>Install on iPhone or iPad</h2><ol><li>Install OpenVPN Connect from the App Store.</li><li>Generate and review the profile, download it, then open the downloaded file in Files if necessary.</li><li>If iOS recognizes the profile, open Settings and install it from Profile Downloaded or VPN &amp; Device Management.</li><li>Verify the VPN connection and network switching.</li></ol><p>Browser-generated downloads may not trigger the iOS profile installer directly. Installation and On Demand behavior have not yet been verified on physical iOS devices. Use a trusted transfer method if needed.</p></section>
+<footer>Unsigned profiles · No external libraries · <span>Release candidate</span></footer>
+</main>
+</body></html>

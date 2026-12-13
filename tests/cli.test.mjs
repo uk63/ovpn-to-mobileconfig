@@ -1,0 +1,33 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,writeFileSync,readFileSync,existsSync,statSync,symlinkSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {spawnSync} from 'node:child_process';
+import {VERSION} from '../docs/converter.mjs';
+const cli=fileURLToPath(new URL('../cli.mjs',import.meta.url));
+const example=fileURLToPath(new URL('../examples/example.ovpn',import.meta.url));
+const run=(cwd,...args)=>spawnSync(process.execPath,[cli,...args],{cwd,encoding:'utf8'});
+const temp=(t)=>{const d=mkdtempSync(join(tmpdir(),'ovpn-test-'));t.after(()=>rmSync(d,{recursive:true,force:true}));return d;};
+test('help and version',()=>{assert.equal(run(undefined,'--version').stdout.trim(),VERSION);assert.match(run(undefined,'--help').stdout,/ovpn-to-mobileconfig/);});
+test('default output, UTF-8 BOM, CRLF, final line, private mode and overwrite protection',t=>{
+ const d=temp(t),input=join(d,'space name.ovpn'),out=join(d,'space name-ovpn.mobileconfig');
+ writeFileSync(input,'\uFEFFclient\r\nremote vpn.example.invalid 1194\r\nnobind');
+ assert.equal(run(d,input,'--on-demand','off').status,0);const saved=readFileSync(out,'utf8');
+ assert.match(saved,/<string>space name<\/string>/);assert.match(saved,/<string>NOARGS<\/string>/);
+ if(process.platform!=='win32')assert.equal(statSync(out).mode&0o777,0o600);
+ assert.notEqual(run(d,input).status,0);assert.equal(readFileSync(out,'utf8'),saved);assert.notEqual(run(d,input,'-o',input).status,0);
+});
+test('invalid input and secret-free error',t=>{const d=temp(t),input=join(d,'bad.ovpn'),out=join(d,'out.mobileconfig');writeFileSync(input,'client\nremote demo\n<key>\nprivate demo value');const r=run(d,input,'-o',out);assert.notEqual(r.status,0);assert.ok(!existsSync(out));assert.ok(!r.stderr.includes('private demo value'));});
+test('reject invalid UTF-8',t=>{const d=temp(t),input=join(d,'bad.ovpn');writeFileSync(input,Buffer.from([0xff]));const r=run(d,input);assert.notEqual(r.status,0);assert.match(r.stderr,/UTF-8/);assert.ok(!existsSync(join(d,'bad-ovpn.mobileconfig')));});
+test('example with repeated SSIDs and XML escaping',t=>{const d=temp(t),out=join(d,'out.mobileconfig');const r=run(d,example,'-o',out,'--exclude-ssid','Home & <WiFi>','--exclude-ssid','Office, 5G');assert.equal(r.status,0,r.stderr);const xml=readFileSync(out,'utf8');assert.match(xml,/Home &amp; &lt;WiFi&gt;/);assert.match(xml,/Office, 5G/);assert.match(xml,/<key>remote\.2<\/key>/);});
+test('dangling symlink is not followed',{skip:process.platform==='win32'},t=>{const d=temp(t),out=join(d,'out.mobileconfig'),target=join(d,'target');symlinkSync(target,out);assert.notEqual(run(d,example,'-o',out).status,0);assert.ok(!existsSync(target));});
+test('argument errors and options',t=>{const d=temp(t);for(const args of [[],[example,'--bogus'],[example,'--on-demand','invalid'],[example,'--on-demand','off','--exclude-ssid','Home'],[example,'--name','']])assert.notEqual(run(d,...args).status,0);});
+test('input size limit and directory rejection',t=>{
+  const d=temp(t),input=join(d,'large.ovpn');
+  writeFileSync(input,'remote test\n#'+'x'.repeat(2*1024*1024));
+  assert.match(run(d,input).stderr,/2 MiB/);
+  assert.ok(!existsSync(join(d,'large-ovpn.mobileconfig')));
+  assert.match(run(d,d).stderr,/regular file/);
+});

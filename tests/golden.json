@@ -1,0 +1,2073 @@
+[
+  {
+    "text": "client\nremote vpn.example.invalid 1194\n",
+    "options": {
+      "name": "日本語 & <VPN> \"quote\"",
+      "identifier": "com.example.demo",
+      "organization": "A&B",
+      "mode": "wifi",
+      "excluded": [
+        "Home, 5G & < >",
+        "Home, 5G & < >",
+        " space "
+      ]
+    },
+    "expected": {
+      "PayloadDisplayName": "日本語 & <VPN> \"quote\"",
+      "PayloadIdentifier": "com.example.demo",
+      "PayloadUUID": "root",
+      "PayloadType": "Configuration",
+      "PayloadVersion": 1,
+      "PayloadRemovalDisallowed": false,
+      "PayloadContent": [
+        {
+          "PayloadDisplayName": "日本語 & <VPN> \"quote\"",
+          "PayloadIdentifier": "com.example.demo.vpn",
+          "PayloadUUID": "vpn",
+          "PayloadType": "com.apple.vpn.managed",
+          "PayloadVersion": 1,
+          "UserDefinedName": "日本語 & <VPN> \"quote\"",
+          "VPNType": "VPN",
+          "VPNSubType": "net.openvpn.connect.app",
+          "VPN": {
+            "AuthenticationMethod": "Password",
+            "AuthName": "DEFAULT",
+            "RemoteAddress": "DEFAULT",
+            "IncludeAllNetworks": 0,
+            "OnDemandEnabled": 1,
+            "OnDemandRules": [
+              {
+                "Action": "Disconnect",
+                "InterfaceTypeMatch": "WiFi",
+                "SSIDMatch": [
+                  "Home, 5G & < >",
+                  " space "
+                ]
+              },
+              {
+                "Action": "Connect",
+                "InterfaceTypeMatch": "WiFi"
+              },
+              {
+                "Action": "Disconnect"
+              }
+            ]
+          },
+          "VendorConfig": {
+            "client": "NOARGS",
+            "remote": "vpn.example.invalid 1194"
+          },
+          "PayloadOrganization": "A&B"
+        }
+      ],
+      "PayloadOrganization": "A&B"
+    },
+    "warning": true
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\n",
+    "options": {
+      "name": "Demo",
+      "mode": "all",
+      "excluded": [
+        "Home"
+      ],
+      "legacy": true
+    },
+    "expected": {
+      "PayloadDisplayName": "Demo",
+      "PayloadIdentifier": "normalized",
+      "PayloadUUID": "root",
+      "PayloadType": "Configuration",
+      "PayloadVersion": 1,
+      "PayloadRemovalDisallowed": false,
+      "PayloadContent": [
+        {
+          "PayloadDisplayName": "Demo",
+          "PayloadIdentifier": "normalized.vpn",
+          "PayloadUUID": "vpn",
+          "PayloadType": "com.apple.vpn.managed",
+          "PayloadVersion": 1,
+          "UserDefinedName": "Demo",
+          "VPNType": "VPN",
+          "VPNSubType": "net.openvpn.connect.app",
+          "VPN": {
+            "AuthenticationMethod": "Password",
+            "AuthName": "DEFAULT",
+            "RemoteAddress": "DEFAULT",
+            "IncludeAllNetworks": 0,
+            "OnDemandEnabled": 1,
+            "OnDemandRules": [
+              {
+                "Action": "Disconnect",
+                "InterfaceTypeMatch": "WiFi",
+                "SSIDMatch": [
+                  "Home"
+                ]
+              },
+              {
+                "Action": "Connect"
+              }
+            ]
+          },
+          "VendorConfig": {
+            "client": "NOARGS",
+            "remote": "vpn.example.invalid 1194",
+            "vpn-on-demand": "0"
+          }
+        }
+      ]
+    },
+    "warning": true
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\n",
+    "options": {
+      "name": "Demo",
+      "mode": "off"
+    },
+    "expected": {
+      "PayloadDisplayName": "Demo",
+      "PayloadIdentifier": "normalized",
+      "PayloadUUID": "root",
+      "PayloadType": "Configuration",
+      "PayloadVersion": 1,
+      "PayloadRemovalDisallowed": false,
+      "PayloadContent": [
+        {
+          "PayloadDisplayName": "Demo",
+          "PayloadIdentifier": "normalized.vpn",
+          "PayloadUUID": "vpn",
+          "PayloadType": "com.apple.vpn.managed",
+          "PayloadVersion": 1,
+          "UserDefinedName": "Demo",
+          "VPNType": "VPN",
+          "VPNSubType": "net.openvpn.connect.app",
+          "VPN": {
+            "AuthenticationMethod": "Password",
+            "AuthName": "DEFAULT",
+            "RemoteAddress": "DEFAULT",
+            "IncludeAllNetworks": 0,
+            "OnDemandEnabled": 0
+          },
+          "VendorConfig": {
+            "client": "NOARGS",
+            "remote": "vpn.example.invalid 1194",
+            "vpn-on-demand": "0"
+          }
+        }
+      ]
+    },
+    "warning": false
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\n",
+    "options": {
+      "name": "Demo",
+      "mode": "wifi"
+    },
+    "expected": {
+      "PayloadDisplayName": "Demo",
+      "PayloadIdentifier": "normalized",
+      "PayloadUUID": "root",
+      "PayloadType": "Configuration",
+      "PayloadVersion": 1,
+      "PayloadRemovalDisallowed": false,
+      "PayloadContent": [
+        {
+          "PayloadDisplayName": "Demo",
+          "PayloadIdentifier": "normalized.vpn",
+          "PayloadUUID": "vpn",
+          "PayloadType": "com.apple.vpn.managed",
+          "PayloadVersion": 1,
+          "UserDefinedName": "Demo",
+          "VPNType": "VPN",
+          "VPNSubType": "net.openvpn.connect.app",
+          "VPN": {
+            "AuthenticationMethod": "Password",
+            "AuthName": "DEFAULT",
+            "RemoteAddress": "DEFAULT",
+            "IncludeAllNetworks": 0,
+            "OnDemandEnabled": 1,
+            "OnDemandRules": [
+              {
+                "Action": "Connect",
+                "InterfaceTypeMatch": "WiFi"
+              },
+              {
+                "Action": "Disconnect"
+              }
+            ]
+          },
+          "VendorConfig": {
+            "client": "NOARGS",
+            "remote": "vpn.example.invalid 1194"
+          }
+        }
+      ]
+    },
+    "warning": true
+  },
+  {
+    "text": "# Syntax demonstration only. Not a usable VPN profile.\nclient\ndev tun\nproto udp\nremote vpn.example.invalid 1194\nremote backup.example.invalid 1194\nnobind\nremote-cert-tls server\n<ca>\nDEMO CA - REPLACE WITH YOUR OWN INLINE PROFILE\n</ca>\n<cert>\nDEMO CERTIFICATE - NOT A REAL CERTIFICATE\n</cert>\n<key>\nDEMO KEY - NOT A REAL PRIVATE KEY\n</key>\n",
+    "options": {
+      "name": "日本語 & <VPN> \"quote\"",
+      "identifier": "com.example.demo",
+      "organization": "A&B",
+      "mode": "wifi",
+      "excluded": [
+        "Home, 5G & < >",
+        "Home, 5G & < >",
+        " space "
+      ]
+    },
+    "expected": {
+      "PayloadDisplayName": "日本語 & <VPN> \"quote\"",
+      "PayloadIdentifier": "com.example.demo",
+      "PayloadUUID": "root",
+      "PayloadType": "Configuration",
+      "PayloadVersion": 1,
+      "PayloadRemovalDisallowed": false,
+      "PayloadContent": [
+        {
+          "PayloadDisplayName": "日本語 & <VPN> \"quote\"",
+          "PayloadIdentifier": "com.example.demo.vpn",
+          "PayloadUUID": "vpn",
+          "PayloadType": "com.apple.vpn.managed",
+          "PayloadVersion": 1,
+          "UserDefinedName": "日本語 & <VPN> \"quote\"",
+          "VPNType": "VPN",
+          "VPNSubType": "net.openvpn.connect.app",
+          "VPN": {
+            "AuthenticationMethod": "Password",
+            "AuthName": "DEFAULT",
+            "RemoteAddress": "DEFAULT",
+            "IncludeAllNetworks": 0,
+            "OnDemandEnabled": 1,
+            "OnDemandRules": [
+              {
+                "Action": "Disconnect",
+                "InterfaceTypeMatch": "WiFi",
+                "SSIDMatch": [
+                  "Home, 5G & < >",
+                  " space "
+                ]
+              },
+              {
+                "Action": "Connect",
+                "InterfaceTypeMatch": "WiFi"
+              },
+              {
+                "Action": "Disconnect"
+              }
+            ]
+          },
+          "VendorConfig": {
+            "client": "NOARGS",
+            "dev": "tun",
+            "proto": "udp",
+            "remote.1": "vpn.example.invalid 1194",
+            "remote.2": "backup.example.invalid 1194",
+            "nobind": "NOARGS",
+            "remote-cert-tls": "server",
+            "ca": "DEMO CA - REPLACE WITH YOUR OWN INLINE PROFILE\\n",
+            "cert": "DEMO CERTIFICATE - NOT A REAL CERTIFICATE\\n",
+            "key": "DEMO KEY - NOT A REAL PRIVATE KEY\\n"
+          },
+          "PayloadOrganization": "A&B"
+        }
+      ],
+      "PayloadOrganization": "A&B"
+    },
+    "warning": false
+  },
+  {
+    "text": "# Syntax demonstration only. Not a usable VPN profile.\nclient\ndev tun\nproto udp\nremote vpn.example.invalid 1194\nremote backup.example.invalid 1194\nnobind\nremote-cert-tls server\n<ca>\nDEMO CA - REPLACE WITH YOUR OWN INLINE PROFILE\n</ca>\n<cert>\nDEMO CERTIFICATE - NOT A REAL CERTIFICATE\n</cert>\n<key>\nDEMO KEY - NOT A REAL PRIVATE KEY\n</key>\n",
+    "options": {
+      "name": "Demo",
+      "mode": "all",
+      "excluded": [
+        "Home"
+      ],
+      "legacy": true
+    },
+    "expected": {
+      "PayloadDisplayName": "Demo",
+      "PayloadIdentifier": "normalized",
+      "PayloadUUID": "root",
+      "PayloadType": "Configuration",
+      "PayloadVersion": 1,
+      "PayloadRemovalDisallowed": false,
+      "PayloadContent": [
+        {
+          "PayloadDisplayName": "Demo",
+          "PayloadIdentifier": "normalized.vpn",
+          "PayloadUUID": "vpn",
+          "PayloadType": "com.apple.vpn.managed",
+          "PayloadVersion": 1,
+          "UserDefinedName": "Demo",
+          "VPNType": "VPN",
+          "VPNSubType": "net.openvpn.connect.app",
+          "VPN": {
+            "AuthenticationMethod": "Password",
+            "AuthName": "DEFAULT",
+            "RemoteAddress": "DEFAULT",
+            "IncludeAllNetworks": 0,
+            "OnDemandEnabled": 1,
+            "OnDemandRules": [
+              {
+                "Action": "Disconnect",
+                "InterfaceTypeMatch": "WiFi",
+                "SSIDMatch": [
+                  "Home"
+                ]
+              },
+              {
+                "Action": "Connect"
+              }
+            ]
+          },
+          "VendorConfig": {
+            "client": "NOARGS",
+            "dev": "tun",
+            "proto": "udp",
+            "remote.1": "vpn.example.invalid 1194",
+            "remote.2": "backup.example.invalid 1194",
+            "nobind": "NOARGS",
+            "remote-cert-tls": "server",
+            "ca": "DEMO CA - REPLACE WITH YOUR OWN INLINE PROFILE\\n",
+            "cert": "DEMO CERTIFICATE - NOT A REAL CERTIFICATE\\n",
+            "key": "DEMO KEY - NOT A REAL PRIVATE KEY\\n",
+            "vpn-on-demand": "0"
+          }
+        }
+      ]
+    },
+    "warning": true
+  },
+  {
+    "text": "# Syntax demonstration only. Not a usable VPN profile.\nclient\ndev tun\nproto udp\nremote vpn.example.invalid 1194\nremote backup.example.invalid 1194\nnobind\nremote-cert-tls server\n<ca>\nDEMO CA - REPLACE WITH YOUR OWN INLINE PROFILE\n</ca>\n<cert>\nDEMO CERTIFICATE - NOT A REAL CERTIFICATE\n</cert>\n<key>\nDEMO KEY - NOT A REAL PRIVATE KEY\n</key>\n",
+    "options": {
+      "name": "Demo",
+      "mode": "off"
+    },
+    "expected": {
+      "PayloadDisplayName": "Demo",
+      "PayloadIdentifier": "normalized",
+      "PayloadUUID": "root",
+      "PayloadType": "Configuration",
+      "PayloadVersion": 1,
+      "PayloadRemovalDisallowed": false,
+      "PayloadContent": [
+        {
+          "PayloadDisplayName": "Demo",
+          "PayloadIdentifier": "normalized.vpn",
+          "PayloadUUID": "vpn",
+          "PayloadType": "com.apple.vpn.managed",
+          "PayloadVersion": 1,
+          "UserDefinedName": "Demo",
+          "VPNType": "VPN",
+          "VPNSubType": "net.openvpn.connect.app",
+          "VPN": {
+            "AuthenticationMethod": "Password",
+            "AuthName": "DEFAULT",
+            "RemoteAddress": "DEFAULT",
+            "IncludeAllNetworks": 0,
+            "OnDemandEnabled": 0
+          },
+          "VendorConfig": {
+            "client": "NOARGS",
+            "dev": "tun",
+            "proto": "udp",
+            "remote.1": "vpn.example.invalid 1194",
+            "remote.2": "backup.example.invalid 1194",
+            "nobind": "NOARGS",
+            "remote-cert-tls": "server",
+            "ca": "DEMO CA - REPLACE WITH YOUR OWN INLINE PROFILE\\n",
+            "cert": "DEMO CERTIFICATE - NOT A REAL CERTIFICATE\\n",
+            "key": "DEMO KEY - NOT A REAL PRIVATE KEY\\n",
+            "vpn-on-demand": "0"
+          }
+        }
+      ]
+    },
+    "warning": false
+  },
+  {
+    "text": "# Syntax demonstration only. Not a usable VPN profile.\nclient\ndev tun\nproto udp\nremote vpn.example.invalid 1194\nremote backup.example.invalid 1194\nnobind\nremote-cert-tls server\n<ca>\nDEMO CA - REPLACE WITH YOUR OWN INLINE PROFILE\n</ca>\n<cert>\nDEMO CERTIFICATE - NOT A REAL CERTIFICATE\n</cert>\n<key>\nDEMO KEY - NOT A REAL PRIVATE KEY\n</key>\n",
+    "options": {
+      "name": "Demo",
+      "mode": "wifi"
+    },
+    "expected": {
+      "PayloadDisplayName": "Demo",
+      "PayloadIdentifier": "normalized",
+      "PayloadUUID": "root",
+      "PayloadType": "Configuration",
+      "PayloadVersion": 1,
+      "PayloadRemovalDisallowed": false,
+      "PayloadContent": [
+        {
+          "PayloadDisplayName": "Demo",
+          "PayloadIdentifier": "normalized.vpn",
+          "PayloadUUID": "vpn",
+          "PayloadType": "com.apple.vpn.managed",
+          "PayloadVersion": 1,
+          "UserDefinedName": "Demo",
+          "VPNType": "VPN",
+          "VPNSubType": "net.openvpn.connect.app",
+          "VPN": {
+            "AuthenticationMethod": "Password",
+            "AuthName": "DEFAULT",
+            "RemoteAddress": "DEFAULT",
+            "IncludeAllNetworks": 0,
+            "OnDemandEnabled": 1,
+            "OnDemandRules": [
+              {
+                "Action": "Connect",
+                "InterfaceTypeMatch": "WiFi"
+              },
+              {
+                "Action": "Disconnect"
+              }
+            ]
+          },
+          "VendorConfig": {
+            "client": "NOARGS",
+            "dev": "tun",
+            "proto": "udp",
+            "remote.1": "vpn.example.invalid 1194",
+            "remote.2": "backup.example.invalid 1194",
+            "nobind": "NOARGS",
+            "remote-cert-tls": "server",
+            "ca": "DEMO CA - REPLACE WITH YOUR OWN INLINE PROFILE\\n",
+            "cert": "DEMO CERTIFICATE - NOT A REAL CERTIFICATE\\n",
+            "key": "DEMO KEY - NOT A REAL PRIVATE KEY\\n"
+          }
+        }
+      ]
+    },
+    "warning": false
+  },
+  {
+    "text": "﻿client\r\nremote vpn.example.invalid 1194\r\n",
+    "options": {
+      "name": "日本語 & <VPN> \"quote\"",
+      "identifier": "com.example.demo",
+      "organization": "A&B",
+      "mode": "wifi",
+      "excluded": [
+        "Home, 5G & < >",
+        "Home, 5G & < >",
+        " space "
+      ]
+    },
+    "expected": {
+      "PayloadDisplayName": "日本語 & <VPN> \"quote\"",
+      "PayloadIdentifier": "com.example.demo",
+      "PayloadUUID": "root",
+      "PayloadType": "Configuration",
+      "PayloadVersion": 1,
+      "PayloadRemovalDisallowed": false,
+      "PayloadContent": [
+        {
+          "PayloadDisplayName": "日本語 & <VPN> \"quote\"",
+          "PayloadIdentifier": "com.example.demo.vpn",
+          "PayloadUUID": "vpn",
+          "PayloadType": "com.apple.vpn.managed",
+          "PayloadVersion": 1,
+          "UserDefinedName": "日本語 & <VPN> \"quote\"",
+          "VPNType": "VPN",
+          "VPNSubType": "net.openvpn.connect.app",
+          "VPN": {
+            "AuthenticationMethod": "Password",
+            "AuthName": "DEFAULT",
+            "RemoteAddress": "DEFAULT",
+            "IncludeAllNetworks": 0,
+            "OnDemandEnabled": 1,
+            "OnDemandRules": [
+              {
+                "Action": "Disconnect",
+                "InterfaceTypeMatch": "WiFi",
+                "SSIDMatch": [
+                  "Home, 5G & < >",
+                  " space "
+                ]
+              },
+              {
+                "Action": "Connect",
+                "InterfaceTypeMatch": "WiFi"
+              },
+              {
+                "Action": "Disconnect"
+              }
+            ]
+          },
+          "VendorConfig": {
+            "client": "NOARGS",
+            "remote": "vpn.example.invalid 1194"
+          },
+          "PayloadOrganization": "A&B"
+        }
+      ],
+      "PayloadOrganization": "A&B"
+    },
+    "warning": true
+  },
+  {
+    "text": "﻿client\r\nremote vpn.example.invalid 1194\r\n",
+    "options": {
+      "name": "Demo",
+      "mode": "all",
+      "excluded": [
+        "Home"
+      ],
+      "legacy": true
+    },
+    "expected": {
+      "PayloadDisplayName": "Demo",
+      "PayloadIdentifier": "normalized",
+      "PayloadUUID": "root",
+      "PayloadType": "Configuration",
+      "PayloadVersion": 1,
+      "PayloadRemovalDisallowed": false,
+      "PayloadContent": [
+        {
+          "PayloadDisplayName": "Demo",
+          "PayloadIdentifier": "normalized.vpn",
+          "PayloadUUID": "vpn",
+          "PayloadType": "com.apple.vpn.managed",
+          "PayloadVersion": 1,
+          "UserDefinedName": "Demo",
+          "VPNType": "VPN",
+          "VPNSubType": "net.openvpn.connect.app",
+          "VPN": {
+            "AuthenticationMethod": "Password",
+            "AuthName": "DEFAULT",
+            "RemoteAddress": "DEFAULT",
+            "IncludeAllNetworks": 0,
+            "OnDemandEnabled": 1,
+            "OnDemandRules": [
+              {
+                "Action": "Disconnect",
+                "InterfaceTypeMatch": "WiFi",
+                "SSIDMatch": [
+                  "Home"
+                ]
+              },
+              {
+                "Action": "Connect"
+              }
+            ]
+          },
+          "VendorConfig": {
+            "client": "NOARGS",
+            "remote": "vpn.example.invalid 1194",
+            "vpn-on-demand": "0"
+          }
+        }
+      ]
+    },
+    "warning": true
+  },
+  {
+    "text": "﻿client\r\nremote vpn.example.invalid 1194\r\n",
+    "options": {
+      "name": "Demo",
+      "mode": "off"
+    },
+    "expected": {
+      "PayloadDisplayName": "Demo",
+      "PayloadIdentifier": "normalized",
+      "PayloadUUID": "root",
+      "PayloadType": "Configuration",
+      "PayloadVersion": 1,
+      "PayloadRemovalDisallowed": false,
+      "PayloadContent": [
+        {
+          "PayloadDisplayName": "Demo",
+          "PayloadIdentifier": "normalized.vpn",
+          "PayloadUUID": "vpn",
+          "PayloadType": "com.apple.vpn.managed",
+          "PayloadVersion": 1,
+          "UserDefinedName": "Demo",
+          "VPNType": "VPN",
+          "VPNSubType": "net.openvpn.connect.app",
+          "VPN": {
+            "AuthenticationMethod": "Password",
+            "AuthName": "DEFAULT",
+            "RemoteAddress": "DEFAULT",
+            "IncludeAllNetworks": 0,
+            "OnDemandEnabled": 0
+          },
+          "VendorConfig": {
+            "client": "NOARGS",
+            "remote": "vpn.example.invalid 1194",
+            "vpn-on-demand": "0"
+          }
+        }
+      ]
+    },
+    "warning": false
+  },
+  {
+    "text": "﻿client\r\nremote vpn.example.invalid 1194\r\n",
+    "options": {
+      "name": "Demo",
+      "mode": "wifi"
+    },
+    "expected": {
+      "PayloadDisplayName": "Demo",
+      "PayloadIdentifier": "normalized",
+      "PayloadUUID": "root",
+      "PayloadType": "Configuration",
+      "PayloadVersion": 1,
+      "PayloadRemovalDisallowed": false,
+      "PayloadContent": [
+        {
+          "PayloadDisplayName": "Demo",
+          "PayloadIdentifier": "normalized.vpn",
+          "PayloadUUID": "vpn",
+          "PayloadType": "com.apple.vpn.managed",
+          "PayloadVersion": 1,
+          "UserDefinedName": "Demo",
+          "VPNType": "VPN",
+          "VPNSubType": "net.openvpn.connect.app",
+          "VPN": {
+            "AuthenticationMethod": "Password",
+            "AuthName": "DEFAULT",
+            "RemoteAddress": "DEFAULT",
+            "IncludeAllNetworks": 0,
+            "OnDemandEnabled": 1,
+            "OnDemandRules": [
+              {
+                "Action": "Connect",
+                "InterfaceTypeMatch": "WiFi"
+              },
+              {
+                "Action": "Disconnect"
+              }
+            ]
+          },
+          "VendorConfig": {
+            "client": "NOARGS",
+            "remote": "vpn.example.invalid 1194"
+          }
+        }
+      ]
+    },
+    "warning": true
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\nremote backup.example.invalid 443 tcp\nroute 192.0.2.0 255.255.255.0\nroute 10.0.0.0 255.0.0.0",
+    "options": {
+      "name": "日本語 & <VPN> \"quote\"",
+      "identifier": "com.example.demo",
+      "organization": "A&B",
+      "mode": "wifi",
+      "excluded": [
+        "Home, 5G & < >",
+        "Home, 5G & < >",
+        " space "
+      ]
+    },
+    "expected": {
+      "PayloadDisplayName": "日本語 & <VPN> \"quote\"",
+      "PayloadIdentifier": "com.example.demo",
+      "PayloadUUID": "root",
+      "PayloadType": "Configuration",
+      "PayloadVersion": 1,
+      "PayloadRemovalDisallowed": false,
+      "PayloadContent": [
+        {
+          "PayloadDisplayName": "日本語 & <VPN> \"quote\"",
+          "PayloadIdentifier": "com.example.demo.vpn",
+          "PayloadUUID": "vpn",
+          "PayloadType": "com.apple.vpn.managed",
+          "PayloadVersion": 1,
+          "UserDefinedName": "日本語 & <VPN> \"quote\"",
+          "VPNType": "VPN",
+          "VPNSubType": "net.openvpn.connect.app",
+          "VPN": {
+            "AuthenticationMethod": "Password",
+            "AuthName": "DEFAULT",
+            "RemoteAddress": "DEFAULT",
+            "IncludeAllNetworks": 0,
+            "OnDemandEnabled": 1,
+            "OnDemandRules": [
+              {
+                "Action": "Disconnect",
+                "InterfaceTypeMatch": "WiFi",
+                "SSIDMatch": [
+                  "Home, 5G & < >",
+                  " space "
+                ]
+              },
+              {
+                "Action": "Connect",
+                "InterfaceTypeMatch": "WiFi"
+              },
+              {
+                "Action": "Disconnect"
+              }
+            ]
+          },
+          "VendorConfig": {
+            "client": "NOARGS",
+            "remote.1": "vpn.example.invalid 1194",
+            "remote.2": "backup.example.invalid 443 tcp",
+            "route.1": "192.0.2.0 255.255.255.0",
+            "route.2": "10.0.0.0 255.0.0.0"
+          },
+          "PayloadOrganization": "A&B"
+        }
+      ],
+      "PayloadOrganization": "A&B"
+    },
+    "warning": true
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\nremote backup.example.invalid 443 tcp\nroute 192.0.2.0 255.255.255.0\nroute 10.0.0.0 255.0.0.0",
+    "options": {
+      "name": "Demo",
+      "mode": "all",
+      "excluded": [
+        "Home"
+      ],
+      "legacy": true
+    },
+    "expected": {
+      "PayloadDisplayName": "Demo",
+      "PayloadIdentifier": "normalized",
+      "PayloadUUID": "root",
+      "PayloadType": "Configuration",
+      "PayloadVersion": 1,
+      "PayloadRemovalDisallowed": false,
+      "PayloadContent": [
+        {
+          "PayloadDisplayName": "Demo",
+          "PayloadIdentifier": "normalized.vpn",
+          "PayloadUUID": "vpn",
+          "PayloadType": "com.apple.vpn.managed",
+          "PayloadVersion": 1,
+          "UserDefinedName": "Demo",
+          "VPNType": "VPN",
+          "VPNSubType": "net.openvpn.connect.app",
+          "VPN": {
+            "AuthenticationMethod": "Password",
+            "AuthName": "DEFAULT",
+            "RemoteAddress": "DEFAULT",
+            "IncludeAllNetworks": 0,
+            "OnDemandEnabled": 1,
+            "OnDemandRules": [
+              {
+                "Action": "Disconnect",
+                "InterfaceTypeMatch": "WiFi",
+                "SSIDMatch": [
+                  "Home"
+                ]
+              },
+              {
+                "Action": "Connect"
+              }
+            ]
+          },
+          "VendorConfig": {
+            "client": "NOARGS",
+            "remote.1": "vpn.example.invalid 1194",
+            "remote.2": "backup.example.invalid 443 tcp",
+            "route.1": "192.0.2.0 255.255.255.0",
+            "route.2": "10.0.0.0 255.0.0.0",
+            "vpn-on-demand": "0"
+          }
+        }
+      ]
+    },
+    "warning": true
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\nremote backup.example.invalid 443 tcp\nroute 192.0.2.0 255.255.255.0\nroute 10.0.0.0 255.0.0.0",
+    "options": {
+      "name": "Demo",
+      "mode": "off"
+    },
+    "expected": {
+      "PayloadDisplayName": "Demo",
+      "PayloadIdentifier": "normalized",
+      "PayloadUUID": "root",
+      "PayloadType": "Configuration",
+      "PayloadVersion": 1,
+      "PayloadRemovalDisallowed": false,
+      "PayloadContent": [
+        {
+          "PayloadDisplayName": "Demo",
+          "PayloadIdentifier": "normalized.vpn",
+          "PayloadUUID": "vpn",
+          "PayloadType": "com.apple.vpn.managed",
+          "PayloadVersion": 1,
+          "UserDefinedName": "Demo",
+          "VPNType": "VPN",
+          "VPNSubType": "net.openvpn.connect.app",
+          "VPN": {
+            "AuthenticationMethod": "Password",
+            "AuthName": "DEFAULT",
+            "RemoteAddress": "DEFAULT",
+            "IncludeAllNetworks": 0,
+            "OnDemandEnabled": 0
+          },
+          "VendorConfig": {
+            "client": "NOARGS",
+            "remote.1": "vpn.example.invalid 1194",
+            "remote.2": "backup.example.invalid 443 tcp",
+            "route.1": "192.0.2.0 255.255.255.0",
+            "route.2": "10.0.0.0 255.0.0.0",
+            "vpn-on-demand": "0"
+          }
+        }
+      ]
+    },
+    "warning": false
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\nremote backup.example.invalid 443 tcp\nroute 192.0.2.0 255.255.255.0\nroute 10.0.0.0 255.0.0.0",
+    "options": {
+      "name": "Demo",
+      "mode": "wifi"
+    },
+    "expected": {
+      "PayloadDisplayName": "Demo",
+      "PayloadIdentifier": "normalized",
+      "PayloadUUID": "root",
+      "PayloadType": "Configuration",
+      "PayloadVersion": 1,
+      "PayloadRemovalDisallowed": false,
+      "PayloadContent": [
+        {
+          "PayloadDisplayName": "Demo",
+          "PayloadIdentifier": "normalized.vpn",
+          "PayloadUUID": "vpn",
+          "PayloadType": "com.apple.vpn.managed",
+          "PayloadVersion": 1,
+          "UserDefinedName": "Demo",
+          "VPNType": "VPN",
+          "VPNSubType": "net.openvpn.connect.app",
+          "VPN": {
+            "AuthenticationMethod": "Password",
+            "AuthName": "DEFAULT",
+            "RemoteAddress": "DEFAULT",
+            "IncludeAllNetworks": 0,
+            "OnDemandEnabled": 1,
+            "OnDemandRules": [
+              {
+                "Action": "Connect",
+                "InterfaceTypeMatch": "WiFi"
+              },
+              {
+                "Action": "Disconnect"
+              }
+            ]
+          },
+          "VendorConfig": {
+            "client": "NOARGS",
+            "remote.1": "vpn.example.invalid 1194",
+            "remote.2": "backup.example.invalid 443 tcp",
+            "route.1": "192.0.2.0 255.255.255.0",
+            "route.2": "10.0.0.0 255.0.0.0"
+          }
+        }
+      ]
+    },
+    "warning": true
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\nverify-x509-name \"a # b; & c\" name # end\n<ca>\nline\\x\n\n# kept\n</ca>",
+    "options": {
+      "name": "日本語 & <VPN> \"quote\"",
+      "identifier": "com.example.demo",
+      "organization": "A&B",
+      "mode": "wifi",
+      "excluded": [
+        "Home, 5G & < >",
+        "Home, 5G & < >",
+        " space "
+      ]
+    },
+    "expected": {
+      "PayloadDisplayName": "日本語 & <VPN> \"quote\"",
+      "PayloadIdentifier": "com.example.demo",
+      "PayloadUUID": "root",
+      "PayloadType": "Configuration",
+      "PayloadVersion": 1,
+      "PayloadRemovalDisallowed": false,
+      "PayloadContent": [
+        {
+          "PayloadDisplayName": "日本語 & <VPN> \"quote\"",
+          "PayloadIdentifier": "com.example.demo.vpn",
+          "PayloadUUID": "vpn",
+          "PayloadType": "com.apple.vpn.managed",
+          "PayloadVersion": 1,
+          "UserDefinedName": "日本語 & <VPN> \"quote\"",
+          "VPNType": "VPN",
+          "VPNSubType": "net.openvpn.connect.app",
+          "VPN": {
+            "AuthenticationMethod": "Password",
+            "AuthName": "DEFAULT",
+            "RemoteAddress": "DEFAULT",
+            "IncludeAllNetworks": 0,
+            "OnDemandEnabled": 1,
+            "OnDemandRules": [
+              {
+                "Action": "Disconnect",
+                "InterfaceTypeMatch": "WiFi",
+                "SSIDMatch": [
+                  "Home, 5G & < >",
+                  " space "
+                ]
+              },
+              {
+                "Action": "Connect",
+                "InterfaceTypeMatch": "WiFi"
+              },
+              {
+                "Action": "Disconnect"
+              }
+            ]
+          },
+          "VendorConfig": {
+            "client": "NOARGS",
+            "remote": "vpn.example.invalid 1194",
+            "verify-x509-name": "\"a # b; & c\" name",
+            "ca": "line\\\\x\\n\\n# kept\\n"
+          },
+          "PayloadOrganization": "A&B"
+        }
+      ],
+      "PayloadOrganization": "A&B"
+    },
+    "warning": true
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\nverify-x509-name \"a # b; & c\" name # end\n<ca>\nline\\x\n\n# kept\n</ca>",
+    "options": {
+      "name": "Demo",
+      "mode": "all",
+      "excluded": [
+        "Home"
+      ],
+      "legacy": true
+    },
+    "expected": {
+      "PayloadDisplayName": "Demo",
+      "PayloadIdentifier": "normalized",
+      "PayloadUUID": "root",
+      "PayloadType": "Configuration",
+      "PayloadVersion": 1,
+      "PayloadRemovalDisallowed": false,
+      "PayloadContent": [
+        {
+          "PayloadDisplayName": "Demo",
+          "PayloadIdentifier": "normalized.vpn",
+          "PayloadUUID": "vpn",
+          "PayloadType": "com.apple.vpn.managed",
+          "PayloadVersion": 1,
+          "UserDefinedName": "Demo",
+          "VPNType": "VPN",
+          "VPNSubType": "net.openvpn.connect.app",
+          "VPN": {
+            "AuthenticationMethod": "Password",
+            "AuthName": "DEFAULT",
+            "RemoteAddress": "DEFAULT",
+            "IncludeAllNetworks": 0,
+            "OnDemandEnabled": 1,
+            "OnDemandRules": [
+              {
+                "Action": "Disconnect",
+                "InterfaceTypeMatch": "WiFi",
+                "SSIDMatch": [
+                  "Home"
+                ]
+              },
+              {
+                "Action": "Connect"
+              }
+            ]
+          },
+          "VendorConfig": {
+            "client": "NOARGS",
+            "remote": "vpn.example.invalid 1194",
+            "verify-x509-name": "\"a # b; & c\" name",
+            "ca": "line\\\\x\\n\\n# kept\\n",
+            "vpn-on-demand": "0"
+          }
+        }
+      ]
+    },
+    "warning": true
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\nverify-x509-name \"a # b; & c\" name # end\n<ca>\nline\\x\n\n# kept\n</ca>",
+    "options": {
+      "name": "Demo",
+      "mode": "off"
+    },
+    "expected": {
+      "PayloadDisplayName": "Demo",
+      "PayloadIdentifier": "normalized",
+      "PayloadUUID": "root",
+      "PayloadType": "Configuration",
+      "PayloadVersion": 1,
+      "PayloadRemovalDisallowed": false,
+      "PayloadContent": [
+        {
+          "PayloadDisplayName": "Demo",
+          "PayloadIdentifier": "normalized.vpn",
+          "PayloadUUID": "vpn",
+          "PayloadType": "com.apple.vpn.managed",
+          "PayloadVersion": 1,
+          "UserDefinedName": "Demo",
+          "VPNType": "VPN",
+          "VPNSubType": "net.openvpn.connect.app",
+          "VPN": {
+            "AuthenticationMethod": "Password",
+            "AuthName": "DEFAULT",
+            "RemoteAddress": "DEFAULT",
+            "IncludeAllNetworks": 0,
+            "OnDemandEnabled": 0
+          },
+          "VendorConfig": {
+            "client": "NOARGS",
+            "remote": "vpn.example.invalid 1194",
+            "verify-x509-name": "\"a # b; & c\" name",
+            "ca": "line\\\\x\\n\\n# kept\\n",
+            "vpn-on-demand": "0"
+          }
+        }
+      ]
+    },
+    "warning": false
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\nverify-x509-name \"a # b; & c\" name # end\n<ca>\nline\\x\n\n# kept\n</ca>",
+    "options": {
+      "name": "Demo",
+      "mode": "wifi"
+    },
+    "expected": {
+      "PayloadDisplayName": "Demo",
+      "PayloadIdentifier": "normalized",
+      "PayloadUUID": "root",
+      "PayloadType": "Configuration",
+      "PayloadVersion": 1,
+      "PayloadRemovalDisallowed": false,
+      "PayloadContent": [
+        {
+          "PayloadDisplayName": "Demo",
+          "PayloadIdentifier": "normalized.vpn",
+          "PayloadUUID": "vpn",
+          "PayloadType": "com.apple.vpn.managed",
+          "PayloadVersion": 1,
+          "UserDefinedName": "Demo",
+          "VPNType": "VPN",
+          "VPNSubType": "net.openvpn.connect.app",
+          "VPN": {
+            "AuthenticationMethod": "Password",
+            "AuthName": "DEFAULT",
+            "RemoteAddress": "DEFAULT",
+            "IncludeAllNetworks": 0,
+            "OnDemandEnabled": 1,
+            "OnDemandRules": [
+              {
+                "Action": "Connect",
+                "InterfaceTypeMatch": "WiFi"
+              },
+              {
+                "Action": "Disconnect"
+              }
+            ]
+          },
+          "VendorConfig": {
+            "client": "NOARGS",
+            "remote": "vpn.example.invalid 1194",
+            "verify-x509-name": "\"a # b; & c\" name",
+            "ca": "line\\\\x\\n\\n# kept\\n"
+          }
+        }
+      ]
+    },
+    "warning": true
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\n# OVPN_ACCESS_SERVER_USERNAME=demo\nsetenv opt block-outside-dns\nauth-user-pass",
+    "options": {
+      "name": "日本語 & <VPN> \"quote\"",
+      "identifier": "com.example.demo",
+      "organization": "A&B",
+      "mode": "wifi",
+      "excluded": [
+        "Home, 5G & < >",
+        "Home, 5G & < >",
+        " space "
+      ]
+    },
+    "expected": {
+      "PayloadDisplayName": "日本語 & <VPN> \"quote\"",
+      "PayloadIdentifier": "com.example.demo",
+      "PayloadUUID": "root",
+      "PayloadType": "Configuration",
+      "PayloadVersion": 1,
+      "PayloadRemovalDisallowed": false,
+      "PayloadContent": [
+        {
+          "PayloadDisplayName": "日本語 & <VPN> \"quote\"",
+          "PayloadIdentifier": "com.example.demo.vpn",
+          "PayloadUUID": "vpn",
+          "PayloadType": "com.apple.vpn.managed",
+          "PayloadVersion": 1,
+          "UserDefinedName": "日本語 & <VPN> \"quote\"",
+          "VPNType": "VPN",
+          "VPNSubType": "net.openvpn.connect.app",
+          "VPN": {
+            "AuthenticationMethod": "Password",
+            "AuthName": "DEFAULT",
+            "RemoteAddress": "DEFAULT",
+            "IncludeAllNetworks": 0,
+            "OnDemandEnabled": 1,
+            "OnDemandRules": [
+              {
+                "Action": "Disconnect",
+                "InterfaceTypeMatch": "WiFi",
+                "SSIDMatch": [
+                  "Home, 5G & < >",
+                  " space "
+                ]
+              },
+              {
+                "Action": "Connect",
+                "InterfaceTypeMatch": "WiFi"
+              },
+              {
+                "Action": "Disconnect"
+              }
+            ]
+          },
+          "VendorConfig": {
+            "client": "NOARGS",
+            "remote": "vpn.example.invalid 1194",
+            "USERNAME": "demo",
+            "setenv": "opt block-outside-dns",
+            "auth-user-pass": "NOARGS"
+          },
+          "PayloadOrganization": "A&B"
+        }
+      ],
+      "PayloadOrganization": "A&B"
+    },
+    "warning": true
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\n# OVPN_ACCESS_SERVER_USERNAME=demo\nsetenv opt block-outside-dns\nauth-user-pass",
+    "options": {
+      "name": "Demo",
+      "mode": "all",
+      "excluded": [
+        "Home"
+      ],
+      "legacy": true
+    },
+    "expected": {
+      "PayloadDisplayName": "Demo",
+      "PayloadIdentifier": "normalized",
+      "PayloadUUID": "root",
+      "PayloadType": "Configuration",
+      "PayloadVersion": 1,
+      "PayloadRemovalDisallowed": false,
+      "PayloadContent": [
+        {
+          "PayloadDisplayName": "Demo",
+          "PayloadIdentifier": "normalized.vpn",
+          "PayloadUUID": "vpn",
+          "PayloadType": "com.apple.vpn.managed",
+          "PayloadVersion": 1,
+          "UserDefinedName": "Demo",
+          "VPNType": "VPN",
+          "VPNSubType": "net.openvpn.connect.app",
+          "VPN": {
+            "AuthenticationMethod": "Password",
+            "AuthName": "DEFAULT",
+            "RemoteAddress": "DEFAULT",
+            "IncludeAllNetworks": 0,
+            "OnDemandEnabled": 1,
+            "OnDemandRules": [
+              {
+                "Action": "Disconnect",
+                "InterfaceTypeMatch": "WiFi",
+                "SSIDMatch": [
+                  "Home"
+                ]
+              },
+              {
+                "Action": "Connect"
+              }
+            ]
+          },
+          "VendorConfig": {
+            "client": "NOARGS",
+            "remote": "vpn.example.invalid 1194",
+            "USERNAME": "demo",
+            "setenv": "opt block-outside-dns",
+            "auth-user-pass": "NOARGS",
+            "vpn-on-demand": "0"
+          }
+        }
+      ]
+    },
+    "warning": true
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\n# OVPN_ACCESS_SERVER_USERNAME=demo\nsetenv opt block-outside-dns\nauth-user-pass",
+    "options": {
+      "name": "Demo",
+      "mode": "off"
+    },
+    "expected": {
+      "PayloadDisplayName": "Demo",
+      "PayloadIdentifier": "normalized",
+      "PayloadUUID": "root",
+      "PayloadType": "Configuration",
+      "PayloadVersion": 1,
+      "PayloadRemovalDisallowed": false,
+      "PayloadContent": [
+        {
+          "PayloadDisplayName": "Demo",
+          "PayloadIdentifier": "normalized.vpn",
+          "PayloadUUID": "vpn",
+          "PayloadType": "com.apple.vpn.managed",
+          "PayloadVersion": 1,
+          "UserDefinedName": "Demo",
+          "VPNType": "VPN",
+          "VPNSubType": "net.openvpn.connect.app",
+          "VPN": {
+            "AuthenticationMethod": "Password",
+            "AuthName": "DEFAULT",
+            "RemoteAddress": "DEFAULT",
+            "IncludeAllNetworks": 0,
+            "OnDemandEnabled": 0
+          },
+          "VendorConfig": {
+            "client": "NOARGS",
+            "remote": "vpn.example.invalid 1194",
+            "USERNAME": "demo",
+            "setenv": "opt block-outside-dns",
+            "auth-user-pass": "NOARGS",
+            "vpn-on-demand": "0"
+          }
+        }
+      ]
+    },
+    "warning": false
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\n# OVPN_ACCESS_SERVER_USERNAME=demo\nsetenv opt block-outside-dns\nauth-user-pass",
+    "options": {
+      "name": "Demo",
+      "mode": "wifi"
+    },
+    "expected": {
+      "PayloadDisplayName": "Demo",
+      "PayloadIdentifier": "normalized",
+      "PayloadUUID": "root",
+      "PayloadType": "Configuration",
+      "PayloadVersion": 1,
+      "PayloadRemovalDisallowed": false,
+      "PayloadContent": [
+        {
+          "PayloadDisplayName": "Demo",
+          "PayloadIdentifier": "normalized.vpn",
+          "PayloadUUID": "vpn",
+          "PayloadType": "com.apple.vpn.managed",
+          "PayloadVersion": 1,
+          "UserDefinedName": "Demo",
+          "VPNType": "VPN",
+          "VPNSubType": "net.openvpn.connect.app",
+          "VPN": {
+            "AuthenticationMethod": "Password",
+            "AuthName": "DEFAULT",
+            "RemoteAddress": "DEFAULT",
+            "IncludeAllNetworks": 0,
+            "OnDemandEnabled": 1,
+            "OnDemandRules": [
+              {
+                "Action": "Connect",
+                "InterfaceTypeMatch": "WiFi"
+              },
+              {
+                "Action": "Disconnect"
+              }
+            ]
+          },
+          "VendorConfig": {
+            "client": "NOARGS",
+            "remote": "vpn.example.invalid 1194",
+            "USERNAME": "demo",
+            "setenv": "opt block-outside-dns",
+            "auth-user-pass": "NOARGS"
+          }
+        }
+      ]
+    },
+    "warning": true
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\n<cert>\nDEMO\n</cert>\n<key>\nENCRYPTED\n</key>",
+    "options": {
+      "name": "日本語 & <VPN> \"quote\"",
+      "identifier": "com.example.demo",
+      "organization": "A&B",
+      "mode": "wifi",
+      "excluded": [
+        "Home, 5G & < >",
+        "Home, 5G & < >",
+        " space "
+      ]
+    },
+    "expected": {
+      "PayloadDisplayName": "日本語 & <VPN> \"quote\"",
+      "PayloadIdentifier": "com.example.demo",
+      "PayloadUUID": "root",
+      "PayloadType": "Configuration",
+      "PayloadVersion": 1,
+      "PayloadRemovalDisallowed": false,
+      "PayloadContent": [
+        {
+          "PayloadDisplayName": "日本語 & <VPN> \"quote\"",
+          "PayloadIdentifier": "com.example.demo.vpn",
+          "PayloadUUID": "vpn",
+          "PayloadType": "com.apple.vpn.managed",
+          "PayloadVersion": 1,
+          "UserDefinedName": "日本語 & <VPN> \"quote\"",
+          "VPNType": "VPN",
+          "VPNSubType": "net.openvpn.connect.app",
+          "VPN": {
+            "AuthenticationMethod": "Password",
+            "AuthName": "DEFAULT",
+            "RemoteAddress": "DEFAULT",
+            "IncludeAllNetworks": 0,
+            "OnDemandEnabled": 1,
+            "OnDemandRules": [
+              {
+                "Action": "Disconnect",
+                "InterfaceTypeMatch": "WiFi",
+                "SSIDMatch": [
+                  "Home, 5G & < >",
+                  " space "
+                ]
+              },
+              {
+                "Action": "Connect",
+                "InterfaceTypeMatch": "WiFi"
+              },
+              {
+                "Action": "Disconnect"
+              }
+            ]
+          },
+          "VendorConfig": {
+            "client": "NOARGS",
+            "remote": "vpn.example.invalid 1194",
+            "cert": "DEMO\\n",
+            "key": "ENCRYPTED\\n"
+          },
+          "PayloadOrganization": "A&B"
+        }
+      ],
+      "PayloadOrganization": "A&B"
+    },
+    "warning": true
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\n<cert>\nDEMO\n</cert>\n<key>\nENCRYPTED\n</key>",
+    "options": {
+      "name": "Demo",
+      "mode": "all",
+      "excluded": [
+        "Home"
+      ],
+      "legacy": true
+    },
+    "expected": {
+      "PayloadDisplayName": "Demo",
+      "PayloadIdentifier": "normalized",
+      "PayloadUUID": "root",
+      "PayloadType": "Configuration",
+      "PayloadVersion": 1,
+      "PayloadRemovalDisallowed": false,
+      "PayloadContent": [
+        {
+          "PayloadDisplayName": "Demo",
+          "PayloadIdentifier": "normalized.vpn",
+          "PayloadUUID": "vpn",
+          "PayloadType": "com.apple.vpn.managed",
+          "PayloadVersion": 1,
+          "UserDefinedName": "Demo",
+          "VPNType": "VPN",
+          "VPNSubType": "net.openvpn.connect.app",
+          "VPN": {
+            "AuthenticationMethod": "Password",
+            "AuthName": "DEFAULT",
+            "RemoteAddress": "DEFAULT",
+            "IncludeAllNetworks": 0,
+            "OnDemandEnabled": 1,
+            "OnDemandRules": [
+              {
+                "Action": "Disconnect",
+                "InterfaceTypeMatch": "WiFi",
+                "SSIDMatch": [
+                  "Home"
+                ]
+              },
+              {
+                "Action": "Connect"
+              }
+            ]
+          },
+          "VendorConfig": {
+            "client": "NOARGS",
+            "remote": "vpn.example.invalid 1194",
+            "cert": "DEMO\\n",
+            "key": "ENCRYPTED\\n",
+            "vpn-on-demand": "0"
+          }
+        }
+      ]
+    },
+    "warning": true
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\n<cert>\nDEMO\n</cert>\n<key>\nENCRYPTED\n</key>",
+    "options": {
+      "name": "Demo",
+      "mode": "off"
+    },
+    "expected": {
+      "PayloadDisplayName": "Demo",
+      "PayloadIdentifier": "normalized",
+      "PayloadUUID": "root",
+      "PayloadType": "Configuration",
+      "PayloadVersion": 1,
+      "PayloadRemovalDisallowed": false,
+      "PayloadContent": [
+        {
+          "PayloadDisplayName": "Demo",
+          "PayloadIdentifier": "normalized.vpn",
+          "PayloadUUID": "vpn",
+          "PayloadType": "com.apple.vpn.managed",
+          "PayloadVersion": 1,
+          "UserDefinedName": "Demo",
+          "VPNType": "VPN",
+          "VPNSubType": "net.openvpn.connect.app",
+          "VPN": {
+            "AuthenticationMethod": "Password",
+            "AuthName": "DEFAULT",
+            "RemoteAddress": "DEFAULT",
+            "IncludeAllNetworks": 0,
+            "OnDemandEnabled": 0
+          },
+          "VendorConfig": {
+            "client": "NOARGS",
+            "remote": "vpn.example.invalid 1194",
+            "cert": "DEMO\\n",
+            "key": "ENCRYPTED\\n",
+            "vpn-on-demand": "0"
+          }
+        }
+      ]
+    },
+    "warning": false
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\n<cert>\nDEMO\n</cert>\n<key>\nENCRYPTED\n</key>",
+    "options": {
+      "name": "Demo",
+      "mode": "wifi"
+    },
+    "expected": {
+      "PayloadDisplayName": "Demo",
+      "PayloadIdentifier": "normalized",
+      "PayloadUUID": "root",
+      "PayloadType": "Configuration",
+      "PayloadVersion": 1,
+      "PayloadRemovalDisallowed": false,
+      "PayloadContent": [
+        {
+          "PayloadDisplayName": "Demo",
+          "PayloadIdentifier": "normalized.vpn",
+          "PayloadUUID": "vpn",
+          "PayloadType": "com.apple.vpn.managed",
+          "PayloadVersion": 1,
+          "UserDefinedName": "Demo",
+          "VPNType": "VPN",
+          "VPNSubType": "net.openvpn.connect.app",
+          "VPN": {
+            "AuthenticationMethod": "Password",
+            "AuthName": "DEFAULT",
+            "RemoteAddress": "DEFAULT",
+            "IncludeAllNetworks": 0,
+            "OnDemandEnabled": 1,
+            "OnDemandRules": [
+              {
+                "Action": "Connect",
+                "InterfaceTypeMatch": "WiFi"
+              },
+              {
+                "Action": "Disconnect"
+              }
+            ]
+          },
+          "VendorConfig": {
+            "client": "NOARGS",
+            "remote": "vpn.example.invalid 1194",
+            "cert": "DEMO\\n",
+            "key": "ENCRYPTED\\n"
+          }
+        }
+      ]
+    },
+    "warning": true
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\nconstructor value\n",
+    "options": {
+      "name": "日本語 & <VPN> \"quote\"",
+      "identifier": "com.example.demo",
+      "organization": "A&B",
+      "mode": "wifi",
+      "excluded": [
+        "Home, 5G & < >",
+        "Home, 5G & < >",
+        " space "
+      ]
+    },
+    "expected": {
+      "PayloadDisplayName": "日本語 & <VPN> \"quote\"",
+      "PayloadIdentifier": "com.example.demo",
+      "PayloadUUID": "root",
+      "PayloadType": "Configuration",
+      "PayloadVersion": 1,
+      "PayloadRemovalDisallowed": false,
+      "PayloadContent": [
+        {
+          "PayloadDisplayName": "日本語 & <VPN> \"quote\"",
+          "PayloadIdentifier": "com.example.demo.vpn",
+          "PayloadUUID": "vpn",
+          "PayloadType": "com.apple.vpn.managed",
+          "PayloadVersion": 1,
+          "UserDefinedName": "日本語 & <VPN> \"quote\"",
+          "VPNType": "VPN",
+          "VPNSubType": "net.openvpn.connect.app",
+          "VPN": {
+            "AuthenticationMethod": "Password",
+            "AuthName": "DEFAULT",
+            "RemoteAddress": "DEFAULT",
+            "IncludeAllNetworks": 0,
+            "OnDemandEnabled": 1,
+            "OnDemandRules": [
+              {
+                "Action": "Disconnect",
+                "InterfaceTypeMatch": "WiFi",
+                "SSIDMatch": [
+                  "Home, 5G & < >",
+                  " space "
+                ]
+              },
+              {
+                "Action": "Connect",
+                "InterfaceTypeMatch": "WiFi"
+              },
+              {
+                "Action": "Disconnect"
+              }
+            ]
+          },
+          "VendorConfig": {
+            "client": "NOARGS",
+            "remote": "vpn.example.invalid 1194",
+            "constructor": "value"
+          },
+          "PayloadOrganization": "A&B"
+        }
+      ],
+      "PayloadOrganization": "A&B"
+    },
+    "warning": true
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\nconstructor value\n",
+    "options": {
+      "name": "Demo",
+      "mode": "all",
+      "excluded": [
+        "Home"
+      ],
+      "legacy": true
+    },
+    "expected": {
+      "PayloadDisplayName": "Demo",
+      "PayloadIdentifier": "normalized",
+      "PayloadUUID": "root",
+      "PayloadType": "Configuration",
+      "PayloadVersion": 1,
+      "PayloadRemovalDisallowed": false,
+      "PayloadContent": [
+        {
+          "PayloadDisplayName": "Demo",
+          "PayloadIdentifier": "normalized.vpn",
+          "PayloadUUID": "vpn",
+          "PayloadType": "com.apple.vpn.managed",
+          "PayloadVersion": 1,
+          "UserDefinedName": "Demo",
+          "VPNType": "VPN",
+          "VPNSubType": "net.openvpn.connect.app",
+          "VPN": {
+            "AuthenticationMethod": "Password",
+            "AuthName": "DEFAULT",
+            "RemoteAddress": "DEFAULT",
+            "IncludeAllNetworks": 0,
+            "OnDemandEnabled": 1,
+            "OnDemandRules": [
+              {
+                "Action": "Disconnect",
+                "InterfaceTypeMatch": "WiFi",
+                "SSIDMatch": [
+                  "Home"
+                ]
+              },
+              {
+                "Action": "Connect"
+              }
+            ]
+          },
+          "VendorConfig": {
+            "client": "NOARGS",
+            "remote": "vpn.example.invalid 1194",
+            "constructor": "value",
+            "vpn-on-demand": "0"
+          }
+        }
+      ]
+    },
+    "warning": true
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\nconstructor value\n",
+    "options": {
+      "name": "Demo",
+      "mode": "off"
+    },
+    "expected": {
+      "PayloadDisplayName": "Demo",
+      "PayloadIdentifier": "normalized",
+      "PayloadUUID": "root",
+      "PayloadType": "Configuration",
+      "PayloadVersion": 1,
+      "PayloadRemovalDisallowed": false,
+      "PayloadContent": [
+        {
+          "PayloadDisplayName": "Demo",
+          "PayloadIdentifier": "normalized.vpn",
+          "PayloadUUID": "vpn",
+          "PayloadType": "com.apple.vpn.managed",
+          "PayloadVersion": 1,
+          "UserDefinedName": "Demo",
+          "VPNType": "VPN",
+          "VPNSubType": "net.openvpn.connect.app",
+          "VPN": {
+            "AuthenticationMethod": "Password",
+            "AuthName": "DEFAULT",
+            "RemoteAddress": "DEFAULT",
+            "IncludeAllNetworks": 0,
+            "OnDemandEnabled": 0
+          },
+          "VendorConfig": {
+            "client": "NOARGS",
+            "remote": "vpn.example.invalid 1194",
+            "constructor": "value",
+            "vpn-on-demand": "0"
+          }
+        }
+      ]
+    },
+    "warning": false
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\nconstructor value\n",
+    "options": {
+      "name": "Demo",
+      "mode": "wifi"
+    },
+    "expected": {
+      "PayloadDisplayName": "Demo",
+      "PayloadIdentifier": "normalized",
+      "PayloadUUID": "root",
+      "PayloadType": "Configuration",
+      "PayloadVersion": 1,
+      "PayloadRemovalDisallowed": false,
+      "PayloadContent": [
+        {
+          "PayloadDisplayName": "Demo",
+          "PayloadIdentifier": "normalized.vpn",
+          "PayloadUUID": "vpn",
+          "PayloadType": "com.apple.vpn.managed",
+          "PayloadVersion": 1,
+          "UserDefinedName": "Demo",
+          "VPNType": "VPN",
+          "VPNSubType": "net.openvpn.connect.app",
+          "VPN": {
+            "AuthenticationMethod": "Password",
+            "AuthName": "DEFAULT",
+            "RemoteAddress": "DEFAULT",
+            "IncludeAllNetworks": 0,
+            "OnDemandEnabled": 1,
+            "OnDemandRules": [
+              {
+                "Action": "Connect",
+                "InterfaceTypeMatch": "WiFi"
+              },
+              {
+                "Action": "Disconnect"
+              }
+            ]
+          },
+          "VendorConfig": {
+            "client": "NOARGS",
+            "remote": "vpn.example.invalid 1194",
+            "constructor": "value"
+          }
+        }
+      ]
+    },
+    "warning": true
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\n<ca>\na\n</key>",
+    "options": {
+      "name": "日本語 & <VPN> \"quote\"",
+      "identifier": "com.example.demo",
+      "organization": "A&B",
+      "mode": "wifi",
+      "excluded": [
+        "Home, 5G & < >",
+        "Home, 5G & < >",
+        " space "
+      ]
+    },
+    "expected": null
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\n<ca>\na",
+    "options": {
+      "name": "日本語 & <VPN> \"quote\"",
+      "identifier": "com.example.demo",
+      "organization": "A&B",
+      "mode": "wifi",
+      "excluded": [
+        "Home, 5G & < >",
+        "Home, 5G & < >",
+        " space "
+      ]
+    },
+    "expected": null
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\n<ca>\n</ca>",
+    "options": {
+      "name": "日本語 & <VPN> \"quote\"",
+      "identifier": "com.example.demo",
+      "organization": "A&B",
+      "mode": "wifi",
+      "excluded": [
+        "Home, 5G & < >",
+        "Home, 5G & < >",
+        " space "
+      ]
+    },
+    "expected": null
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\n<connection>\nremote x\n</connection>",
+    "options": {
+      "name": "日本語 & <VPN> \"quote\"",
+      "identifier": "com.example.demo",
+      "organization": "A&B",
+      "mode": "wifi",
+      "excluded": [
+        "Home, 5G & < >",
+        "Home, 5G & < >",
+        " space "
+      ]
+    },
+    "expected": null
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\n<auth-user-pass>\na\nb\n</auth-user-pass>",
+    "options": {
+      "name": "日本語 & <VPN> \"quote\"",
+      "identifier": "com.example.demo",
+      "organization": "A&B",
+      "mode": "wifi",
+      "excluded": [
+        "Home, 5G & < >",
+        "Home, 5G & < >",
+        " space "
+      ]
+    },
+    "expected": null
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\nca file.pem",
+    "options": {
+      "name": "日本語 & <VPN> \"quote\"",
+      "identifier": "com.example.demo",
+      "organization": "A&B",
+      "mode": "wifi",
+      "excluded": [
+        "Home, 5G & < >",
+        "Home, 5G & < >",
+        " space "
+      ]
+    },
+    "expected": null
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\nauth-user-pass creds.txt",
+    "options": {
+      "name": "日本語 & <VPN> \"quote\"",
+      "identifier": "com.example.demo",
+      "organization": "A&B",
+      "mode": "wifi",
+      "excluded": [
+        "Home, 5G & < >",
+        "Home, 5G & < >",
+        " space "
+      ]
+    },
+    "expected": null
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\nconfig another.ovpn",
+    "options": {
+      "name": "日本語 & <VPN> \"quote\"",
+      "identifier": "com.example.demo",
+      "organization": "A&B",
+      "mode": "wifi",
+      "excluded": [
+        "Home, 5G & < >",
+        "Home, 5G & < >",
+        " space "
+      ]
+    },
+    "expected": null
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\ndev tap",
+    "options": {
+      "name": "日本語 & <VPN> \"quote\"",
+      "identifier": "com.example.demo",
+      "organization": "A&B",
+      "mode": "wifi",
+      "excluded": [
+        "Home, 5G & < >",
+        "Home, 5G & < >",
+        " space "
+      ]
+    },
+    "expected": null
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\nvpn-on-demand 0",
+    "options": {
+      "name": "日本語 & <VPN> \"quote\"",
+      "identifier": "com.example.demo",
+      "organization": "A&B",
+      "mode": "wifi",
+      "excluded": [
+        "Home, 5G & < >",
+        "Home, 5G & < >",
+        " space "
+      ]
+    },
+    "expected": null
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\nremote",
+    "options": {
+      "name": "日本語 & <VPN> \"quote\"",
+      "identifier": "com.example.demo",
+      "organization": "A&B",
+      "mode": "wifi",
+      "excluded": [
+        "Home, 5G & < >",
+        "Home, 5G & < >",
+        " space "
+      ]
+    },
+    "expected": null
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\nverify-x509-name \"oops",
+    "options": {
+      "name": "日本語 & <VPN> \"quote\"",
+      "identifier": "com.example.demo",
+      "organization": "A&B",
+      "mode": "wifi",
+      "excluded": [
+        "Home, 5G & < >",
+        "Home, 5G & < >",
+        " space "
+      ]
+    },
+    "expected": null
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\nsetenv opt ca file.pem",
+    "options": {
+      "name": "日本語 & <VPN> \"quote\"",
+      "identifier": "com.example.demo",
+      "organization": "A&B",
+      "mode": "wifi",
+      "excluded": [
+        "Home, 5G & < >",
+        "Home, 5G & < >",
+        " space "
+      ]
+    },
+    "expected": null
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\n<ca>\n<key>\n</ca>",
+    "options": {
+      "name": "日本語 & <VPN> \"quote\"",
+      "identifier": "com.example.demo",
+      "organization": "A&B",
+      "mode": "wifi",
+      "excluded": [
+        "Home, 5G & < >",
+        "Home, 5G & < >",
+        " space "
+      ]
+    },
+    "expected": null
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\nnobind\u0000",
+    "options": {
+      "name": "日本語 & <VPN> \"quote\"",
+      "identifier": "com.example.demo",
+      "organization": "A&B",
+      "mode": "wifi",
+      "excluded": [
+        "Home, 5G & < >",
+        "Home, 5G & < >",
+        " space "
+      ]
+    },
+    "expected": null
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\naskpass",
+    "options": {
+      "name": "日本語 & <VPN> \"quote\"",
+      "identifier": "com.example.demo",
+      "organization": "A&B",
+      "mode": "wifi",
+      "excluded": [
+        "Home, 5G & < >",
+        "Home, 5G & < >",
+        " space "
+      ]
+    },
+    "expected": null
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\ndev-type tap",
+    "options": {
+      "name": "日本語 & <VPN> \"quote\"",
+      "identifier": "com.example.demo",
+      "organization": "A&B",
+      "mode": "wifi",
+      "excluded": [
+        "Home, 5G & < >",
+        "Home, 5G & < >",
+        " space "
+      ]
+    },
+    "expected": null
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\nremote \"unfinished",
+    "options": {
+      "name": "日本語 & <VPN> \"quote\"",
+      "identifier": "com.example.demo",
+      "organization": "A&B",
+      "mode": "wifi",
+      "excluded": [
+        "Home, 5G & < >",
+        "Home, 5G & < >",
+        " space "
+      ]
+    },
+    "expected": null
+  },
+  {
+    "text": "client",
+    "options": {
+      "name": "日本語 & <VPN> \"quote\"",
+      "identifier": "com.example.demo",
+      "organization": "A&B",
+      "mode": "wifi",
+      "excluded": [
+        "Home, 5G & < >",
+        "Home, 5G & < >",
+        " space "
+      ]
+    },
+    "expected": null
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\n",
+    "options": {
+      "name": "Demo",
+      "mode": "off",
+      "excluded": [
+        "Home"
+      ]
+    },
+    "expected": null
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\n",
+    "options": {
+      "name": "Demo",
+      "identifier": "bad id"
+    },
+    "expected": null
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\n",
+    "options": {
+      "name": "Demo",
+      "excluded": [
+        ""
+      ]
+    },
+    "expected": null
+  },
+  {
+    "text": "client\nremote vpn.example.invalid 1194\n",
+    "options": {
+      "name": "Demo",
+      "mode": "off",
+      "legacy": true
+    },
+    "expected": null
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "name": "ovpn-to-mobileconfig",
+  "version": "0.5.2",
+  "private": true,
+  "description": "Convert OpenVPN client profiles to Apple configuration profiles with VPN On Demand.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "ovpn-to-mobileconfig": "cli.mjs"
+  },
+  "exports": "./docs/converter.mjs",
+  "files": [
+    "cli.mjs",
+    "serve.mjs",
+    "docs/",
+    "examples/",
+    "README.md",
+    "README.ja.md",
+    "REVIEW.md"
+  ],
+  "scripts": {
+    "test": "node --test tests/converter.test.mjs tests/cli.test.mjs tests/serve.test.mjs",
+    "serve": "node serve.mjs"
+  },
+  "keywords": [
+    "openvpn",
+    "ios",
+    "mobileconfig",
+    "vpn",
+    "on-demand"
+  ],
+  "license": "MIT"
+}
